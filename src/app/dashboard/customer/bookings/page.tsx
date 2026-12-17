@@ -21,7 +21,10 @@ export default function CustomerBookingsPage() {
   };
 
   useEffect(() => {
-    loadBookings();
+    const timer = setTimeout(() => {
+      void loadBookings();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleCancel = async (id: string) => {
