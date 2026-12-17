@@ -46,7 +46,11 @@ export default function CustomerBookingDetailsPage() {
   };
 
   useEffect(() => {
-    if (id) loadBooking();
+    if (!id) return;
+    const timer = setTimeout(() => {
+      void loadBooking();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [id]);
 
   useEffect(() => {
@@ -165,8 +169,8 @@ export default function CustomerBookingDetailsPage() {
                 <div
                   key={step.key}
                   className={`p-3 rounded-xl border text-center text-xs font-semibold ${reached
-                      ? "bg-forest text-ivory border-forest"
-                      : "bg-background text-muted-text border-border-theme"
+                    ? "bg-forest text-ivory border-forest"
+                    : "bg-background text-muted-text border-border-theme"
                     }`}
                 >
                   {step.label}
@@ -296,8 +300,8 @@ export default function CustomerBookingDetailsPage() {
                 >
                   <Star
                     className={`w-6 h-6 ${star <= rating
-                        ? "text-gold fill-gold"
-                        : "text-border-theme"
+                      ? "text-gold fill-gold"
+                      : "text-border-theme"
                       }`}
                   />
                 </button>
