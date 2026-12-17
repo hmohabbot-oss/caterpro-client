@@ -45,7 +45,10 @@ export default function ManagerPackagesPage() {
   };
 
   useEffect(() => {
-    loadData();
+    const timer = setTimeout(() => {
+      void loadData();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const resetForm = () => {
@@ -433,8 +436,8 @@ export default function ManagerPackagesPage() {
                   </span>
                   <span
                     className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${pkg.isAvailable
-                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
-                        : "bg-stone-200 text-stone-700"
+                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
+                      : "bg-stone-200 text-stone-700"
                       }`}
                   >
                     {pkg.isAvailable ? "Available" : "Hidden"}
