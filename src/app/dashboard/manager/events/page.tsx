@@ -27,7 +27,10 @@ export default function ManagerEventsPage() {
   };
 
   useEffect(() => {
-    loadEvents();
+    const timer = setTimeout(() => {
+      void loadEvents();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const advanceStatus = async (id: string, nextStatus: string) => {
