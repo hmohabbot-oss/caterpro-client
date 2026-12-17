@@ -21,7 +21,10 @@ export default function ManagerBookingsPage() {
   };
 
   useEffect(() => {
-    loadBookings();
+    const timer = setTimeout(() => {
+      void loadBookings();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const updateStatus = async (id: string, status: "confirmed" | "rejected") => {
