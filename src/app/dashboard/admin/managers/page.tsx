@@ -19,7 +19,10 @@ export default function AdminManagersPage() {
   };
 
   useEffect(() => {
-    loadManagers();
+    const timer = setTimeout(() => {
+      void loadManagers();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const toggleStatus = async (m: UserProfile) => {
