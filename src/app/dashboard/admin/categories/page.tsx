@@ -22,7 +22,10 @@ export default function AdminCategoriesPage() {
   };
 
   useEffect(() => {
-    loadCategories();
+    const timer = setTimeout(() => {
+      void loadCategories();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleCreate = async (e: FormEvent) => {
