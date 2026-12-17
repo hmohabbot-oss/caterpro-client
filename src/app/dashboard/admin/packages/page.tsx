@@ -20,7 +20,10 @@ export default function AdminPackagesPage() {
   };
 
   useEffect(() => {
-    loadPackages();
+    const timer = setTimeout(() => {
+      void loadPackages();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const toggleField = async (
@@ -94,8 +97,8 @@ export default function AdminPackagesPage() {
                     <button
                       onClick={() => toggleField(p._id, "isFeatured", !p.isFeatured)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${p.isFeatured
-                          ? "bg-gold/20 border-gold text-foreground"
-                          : "border-border-theme text-muted-text"
+                        ? "bg-gold/20 border-gold text-foreground"
+                        : "border-border-theme text-muted-text"
                         }`}
                     >
                       <Star className={`w-3.5 h-3.5 ${p.isFeatured ? "fill-gold text-gold" : ""}`} />
