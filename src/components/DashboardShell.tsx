@@ -23,6 +23,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { UserRole } from "@/types";
 import { toast } from "sonner";
+import UserAvatar from "@/components/UserAvatar";
 
 interface NavItem {
   href: string;
@@ -185,17 +186,11 @@ export default function DashboardShell({
               )}
             </button>
             <div className="flex items-center gap-2.5">
-              {user.image ? (
-                <img
-                  src={user.image}
-                  alt={user.name}
-                  className="w-8 h-8 rounded-full object-cover border border-border-theme"
-                />
-              ) : (
-                <div className="w-8 h-8 rounded-full bg-forest text-ivory flex items-center justify-center text-xs font-semibold">
-                  {user.name?.charAt(0).toUpperCase() || "U"}
-                </div>
-              )}
+              <UserAvatar
+                image={user.image}
+                name={user.name}
+                className="w-8 h-8 border border-border-theme text-xs"
+              />
               <span className="text-sm font-medium hidden sm:inline max-w-[140px] truncate">
                 {user.name}
               </span>

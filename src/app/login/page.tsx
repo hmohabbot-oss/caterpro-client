@@ -90,9 +90,15 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1.5">
-                Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-sm font-medium">Password</label>
+                <Link
+                  href="/forgot-password"
+                  className="text-xs font-semibold text-gold hover:underline"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
               <input
                 type="password"
                 required
@@ -129,45 +135,6 @@ export default function LoginPage() {
           >
             Continue with Google
           </button>
-
-          {/* Quick Demo Accounts */}
-          <div className="mt-6 pt-5 border-t border-border-theme">
-            <p className="text-xs font-semibold text-muted-text mb-2.5">
-              Quick Demo Fill:
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("customer@caterpro.com");
-                  setPassword("Customer@1234");
-                }}
-                className="px-2 py-1.5 rounded-md text-xs font-medium border border-border-theme hover:border-gold transition cursor-pointer"
-              >
-                Customer
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("royal@caterpro.com");
-                  setPassword("Manager@1234");
-                }}
-                className="px-2 py-1.5 rounded-md text-xs font-medium border border-border-theme hover:border-gold transition cursor-pointer"
-              >
-                Manager
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("admin@caterpro.com");
-                  setPassword("Admin@1234");
-                }}
-                className="px-2 py-1.5 rounded-md text-xs font-medium border border-border-theme hover:border-gold transition cursor-pointer"
-              >
-                Admin
-              </button>
-            </div>
-          </div>
 
           <p className="text-center text-sm text-muted-text mt-6">
             New to CaterPro?{" "}

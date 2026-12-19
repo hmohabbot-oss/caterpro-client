@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import UserAvatar from "@/components/UserAvatar";
 import { toast } from "sonner";
 
 const NAV_LINKS = [
@@ -117,17 +118,11 @@ export default function Navbar() {
                 onClick={() => setDropdownOpen((v) => !v)}
                 className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-border-theme bg-surface hover:border-gold transition cursor-pointer"
               >
-                {user.image ? (
-                  <img
-                    src={user.image}
-                    alt={user.name}
-                    className="w-7 h-7 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-7 h-7 rounded-full bg-forest text-ivory flex items-center justify-center text-xs font-semibold">
-                    {user.name?.charAt(0).toUpperCase() || "U"}
-                  </div>
-                )}
+                <UserAvatar
+                  image={user.image}
+                  name={user.name}
+                  className="w-7 h-7 text-[10px]"
+                />
                 <span className="text-sm font-medium max-w-[110px] truncate">
                   {user.name}
                 </span>

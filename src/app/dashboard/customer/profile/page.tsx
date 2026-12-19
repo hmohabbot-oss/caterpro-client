@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { UserProfile } from "@/types";
+import UserAvatar from "@/components/UserAvatar";
 
 export default function CustomerProfilePage() {
   const { refreshUser } = useAuth();
@@ -96,6 +97,14 @@ export default function CustomerProfilePage() {
           <label className="block text-sm font-medium mb-1.5">
             Profile Image URL
           </label>
+          <div className="flex items-center gap-3 mb-2.5">
+            <UserAvatar
+              image={image}
+              name={name}
+              className="w-12 h-12 border border-border-theme text-sm"
+            />
+            <span className="text-xs text-muted-text">Profile image preview</span>
+          </div>
           <input
             type="url"
             value={image}
