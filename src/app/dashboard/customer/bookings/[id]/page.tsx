@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -37,13 +37,13 @@ export default function CustomerBookingDetailsPage() {
   const [comment, setComment] = useState("");
   const [reviewing, setReviewing] = useState(false);
 
-  const loadBooking = () => {
+  const loadBooking = useCallback(() => {
     setLoading(true);
     apiFetch<{ success: boolean; data: Booking }>(`/api/bookings/${id}`)
       .then((res) => setBooking(res.data))
       .catch(() => setBooking(null))
       .finally(() => setLoading(false));
-  };
+  }, [id]);
 
   useEffect(() => {
     if (!id) return;
@@ -51,17 +51,59 @@ export default function CustomerBookingDetailsPage() {
       void loadBooking();
     }, 0);
     return () => clearTimeout(timer);
-  }, [id]);
+  }, [id, loadBooking]);
 
   useEffect(() => {
     if (paymentResult === "success") {
-      toast.success("Payment verified and completed successfully!");
+      toast.info("Checkout completed. Waiting for Stripe to verify the payment...");
     } else if (paymentResult === "failed") {
       toast.error("Payment failed. Please try again.");
     } else if (paymentResult === "cancelled") {
       toast.info("Payment was cancelled.");
+    } else if (paymentResult === "error") {
+      toast.error("We could not confirm the payment. Please check your booking status.");
     }
   }, [paymentResult]);
+
+  useEffect(() => {
+    if (paymentResult !== "success" || !id) return;
+
+    let cancelled = false;
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refreshPaymentStatus = async () => {
+      try {
+        const res = await apiFetch<{ success: boolean; data: Booking }>(
+          `/api/bookings/${id}`
+        );
+        if (cancelled) return;
+        setBooking(res.data);
+        if (res.data.paymentStatus === "paid") {
+          toast.success("Payment verified and completed successfully!");
+          return;
+        }
+        if (res.data.paymentStatus === "failed") {
+          toast.error("Payment failed. Please try again.");
+          return;
+        }
+      } catch {
+        // Keep checking briefly while the Stripe webhook is being processed.
+      }
+
+      attempts += 1;
+      if (attempts < 15 && !cancelled) {
+        timer = setTimeout(() => void refreshPaymentStatus(), 2000);
+      } else if (!cancelled) {
+        toast.info("Payment is still processing. Refresh this page to check its status.");
+      }
+    };
+
+    void refreshPaymentStatus();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [id, paymentResult]);
 
   const handlePayNow = async () => {
     if (!booking) return;
@@ -69,14 +111,13 @@ export default function CustomerBookingDetailsPage() {
     try {
       const res = await apiFetch<{
         success: boolean;
-        gatewayUrl: string;
-      }>("/api/payments/init", {
+        checkoutUrl: string;
+      }>("/api/payments/stripe/checkout-session", {
         method: "POST",
         body: JSON.stringify({ bookingId: booking._id }),
       });
-      if (res.gatewayUrl) {
-        window.location.href = res.gatewayUrl;
-      }
+      if (!res.checkoutUrl) throw new Error("Stripe did not return a Checkout URL.");
+      window.location.href = res.checkoutUrl;
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Could not start payment."
@@ -216,7 +257,7 @@ export default function CustomerBookingDetailsPage() {
                   Event Completed – Awaiting Payment
                 </h3>
                 <p className="text-xs text-muted-text mt-0.5">
-                  Pay the full amount securely via SSLCommerz Sandbox.
+                  Pay the full amount securely using Stripe Checkout.
                 </p>
               </div>
               <button
@@ -233,6 +274,13 @@ export default function CustomerBookingDetailsPage() {
               </button>
             </div>
           )}
+
+        {booking.paymentStatus === "failed" && (
+          <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 flex items-center gap-2.5 text-sm text-rose-700 dark:text-rose-200">
+            <XCircle className="w-5 h-5 shrink-0" />
+            The last payment attempt failed or expired. You can try again securely with Stripe.
+          </div>
+        )}
 
         {booking.paymentStatus === "paid" && (
           <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 flex items-center gap-3 text-sm">
