@@ -44,7 +44,13 @@ export default function AIAssistantWidget() {
         "/api/ai/chat",
         {
           method: "POST",
-          body: JSON.stringify({ message: trimmed }),
+          body: JSON.stringify({
+            message: trimmed,
+            history: messages.slice(-6).map((item) => ({
+              ...item,
+              content: item.content.slice(0, 1000),
+            })),
+          }),
         }
       );
       setMessages((prev) => [
@@ -166,6 +172,7 @@ export default function AIAssistantWidget() {
           >
             <input
               type="text"
+              maxLength={2000}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about packages or budget..."

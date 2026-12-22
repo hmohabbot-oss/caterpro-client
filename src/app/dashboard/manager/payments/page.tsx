@@ -47,7 +47,7 @@ export default function ManagerPaymentsPage() {
       <div>
         <h1 className="text-2xl font-bold">Payments &amp; Revenue Overview</h1>
         <p className="text-sm text-muted-text mt-1">
-          All payment statuses are updated automatically after backend SSLCommerz verification.
+          Payment statuses are updated after the backend verifies a Stripe webhook.
         </p>
       </div>
 

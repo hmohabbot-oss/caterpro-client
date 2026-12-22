@@ -3,7 +3,7 @@
 Frontend web application for **CaterPro**, a modern Catering Service Management Platform featuring transparent fixed-price menus, real-time event status tracking, and **Pay After Service Completion**.
 
 ## Live URL
-- Website: `https://YOUR_CLIENT_VERCEL_URL`
+- Website: `https://YOUR_CLIENT_VERCEL_URL` (not verified; replace only after confirming deployment)
 
 ## Key Features
 - Responsive Light & Dark theme (Forest Green `#173F35` & Champagne Gold `#C49A55`)
@@ -20,12 +20,12 @@ Frontend web application for **CaterPro**, a modern Catering Service Management 
 - BetterAuth Client
 - Recharts, Framer Motion (`motion`), Sonner
 
-## Demo Credentials
-- **Admin:** `admin@caterpro.com` / `Admin@1234`
-- **Manager:** `royal@caterpro.com` / `Manager@1234`
-- **Customer:** `customer@caterpro.com` / `Customer@1234`
-
 ## Run Locally
 1. `npm install --legacy-peer-deps`
 2. Set `NEXT_PUBLIC_API_URL` in `.env.local`
 3. `npm run dev`
+## Environment Variables
+
+Set `NEXT_PUBLIC_API_URL` to the confirmed CaterPro server URL for local and production client builds. The optional `NEXT_PUBLIC_IMGBB_API_KEY` is sent to the browser and must be treated as a public, quota-limited upload key, not as a secret. Better Auth, Stripe, SMTP and Gemini credentials belong only in the server environment.
+
+The newsletter form is currently unavailable and does not submit or store email addresses. The customer dashboard includes Payment History backed by the authenticated server endpoint.

@@ -11,8 +11,7 @@ export default function Footer() {
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    toast.success("Subscribed to CaterPro seasonal menu updates!");
-    setEmail("");
+    toast.info("Newsletter sign-up is not connected yet. Your email was not submitted.");
   };
 
   return (
@@ -125,6 +124,7 @@ export default function Footer() {
           <p className="text-sm text-sage mb-3">
             Receive seasonal menu highlights and verified catering partner offers.
           </p>
+          <p className="text-xs text-sage/80 mb-3">Newsletter sign-up is currently unavailable.</p>
           <form onSubmit={handleSubscribe} className="space-y-2.5">
             <input
               type="email"

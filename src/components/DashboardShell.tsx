@@ -36,6 +36,7 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/customer/packages", label: "Explore Packages", icon: Package },
     { href: "/dashboard/customer/bookings", label: "My Bookings", icon: CalendarCheck },
+    { href: "/dashboard/customer/payments", label: "Payment History", icon: CreditCard },
     { href: "/dashboard/customer/profile", label: "Profile", icon: User },
   ],
   manager: [
